@@ -17,7 +17,9 @@ $pages = [
     'cetak_absen'   => 'views/cetak_absen.php', // Contoh menu baru kedepannya
     'profil'        => 'views/profil.php',        // Tambah Halaman Detail Akun
     'ubah_password' => 'views/ubah_password.php', // Tambah Halaman Ubah Password
-    'kelola-kts'    => 'views/kelola-kts.php'
+    'buat-kts'      => 'views/buat-template-kts.php',
+    'kelola-kts'    => 'views/atur-template-kts.php',
+    'import-siswa'  => 'views/import-siswa.php'
     // 'pengaturan'  => 'views/pengaturan.php'
 ];
 

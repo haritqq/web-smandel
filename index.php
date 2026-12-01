@@ -169,11 +169,11 @@ $page_title = "Beranda";
                     <h4>Perpustakaan Digital</h4>
                     <span class="quick-badge">E-Library</span>
                 </a>
-                <a href="#elearning" target="_blank" class="quick-card">
+                <!-- <a href="#elearning" target="_blank" class="quick-card">
                     <div class="quick-icon"><i data-lucide="monitor"></i></div>
                     <h4>E-Learning</h4>
                     <span class="quick-badge">LMS</span>
-                </a>
+                </a> -->
                 <a href="#kalender" target="_blank" class="quick-card">
                     <div class="quick-icon"><i data-lucide="calendar"></i></div>
                     <h4>Kalender Akademik</h4>
@@ -184,11 +184,11 @@ $page_title = "Beranda";
                     <h4>Presensi</h4>
                     <span class="quick-badge">Absensi Sekolah</span>
                 </a>
-                <a href="#pengumuman" target="_blank" class="quick-card">
+                <!-- <a href="#pengumuman" target="_blank" class="quick-card">
                     <div class="quick-icon"><i data-lucide="bell"></i></div>
                     <h4>Pengumuman</h4>
                     <span class="quick-badge">Informasi</span>
-                </a>
+                </a> -->
                 <a href="kts.php" target="_blank" class="quick-card">
                     <div class="quick-icon"><i data-lucide="id-card"></i></div>
                     <h4>Kartu Pelajar Digital</h4>

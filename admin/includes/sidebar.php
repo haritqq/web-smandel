@@ -2,7 +2,7 @@
 $currentPage = $_GET['page'] ?? 'dashboard';
 
 // Daftar halaman yang termasuk dalam sub-menu Kelola KTS
-$ktsPages = ['kelola-kts', 'kts-template', 'kts-siswa', 'kts-tahun-ajaran'];
+$ktsPages = ['kelola-kts', 'buat-kts', 'upload-kts', 'import-siswa', 'kts-tahun-ajaran'];
 $isKtsActive = in_array($currentPage, $ktsPages);
 ?>
 
@@ -108,13 +108,19 @@ $isKtsActive = in_array($currentPage, $ktsPages);
                 <li>
                     <a href="index.php?page=kelola-kts" class="<?= $currentPage === 'kelola-kts' ? 'active' : ''; ?>">
                         <i data-lucide="layout-template" style="width: 15px; height: 15px;"></i>
-                        <span>Pengaturan Template</span>
+                        <span>Upload Template</span>
                     </a>
                 </li>
                 <li>
-                    <a href="index.php?page=kts-siswa" class="<?= $currentPage === 'kts-siswa' ? 'active' : ''; ?>">
+                    <a href="index.php?page=buat-kts" class="<?= $currentPage === 'buat-kts' ? 'active' : ''; ?>">
+                        <i data-lucide="layout-template" style="width: 15px; height: 15px;"></i>
+                        <span>Buat Template</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="index.php?page=import-siswa" class="<?= $currentPage === 'import-siswa' ? 'active' : ''; ?>">
                         <i data-lucide="user-check" style="width: 15px; height: 15px;"></i>
-                        <span>Data Siswa & Akun</span>
+                        <span>Import Data</span>
                     </a>
                 </li>
                 <li>
