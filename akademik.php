@@ -123,7 +123,7 @@
                             <i data-lucide="file-text" class="icon-file"></i>
                             <span>Kalender Akademik 2026/2027 (PDF)</span>
                         </div>
-                        <a href="#" class="btn-download">Unduh</a>
+                        <a href="assets/doc/Rev_Kalender Pendidikan SMAN 8 2026-2027.pdf" target="_blank" class="btn-download">Unduh</a>
                     </div>
                     <div class="download-item">
                         <div class="download-info">

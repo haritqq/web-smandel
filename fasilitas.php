@@ -36,7 +36,7 @@
             'nama' => 'Laboratorium Fisika',
             'kategori' => 'Sains',
             'icon' => 'zap',
-            'gambar' => 'assets/img/fisika.jpeg',
+            'gambar' => 'assets/img/Fisika.jpeg',
             'deskripsi' => 'Fasilitas praktikum fisika yang dilengkapi perangkat eksperimen mekanika, optik, termodinamika, dan kelistrikan.',
             'fitur' => ['Kit Praktikum Mekanika & Optik', 'Perangkat Uji Kelistrikan', 'Meja Praktikum Anti-Getar']
         ],
@@ -45,7 +45,7 @@
             'nama' => 'Laboratorium Kimia',
             'kategori' => 'Sains',
             'icon' => 'flask-conical',
-            'gambar' => 'assets/img/kimia.jpeg',
+            'gambar' => 'assets/img/Kimia.jpeg',
             'deskripsi' => 'Ruang laboratorium kimia dengan standar keamanan lengkap untuk pengujian larutan, reaksi kimia, dan analisis zat.',
             'fitur' => ['Lemari Asam (Fume Hood)', 'Bahan Kimia Murni & Alat Kaca', 'Wastafel & Safety Shower']
         ],
@@ -107,10 +107,10 @@
             'id' => 12,
             'nama' => 'Mushala & Sarana Ibadah',
             'kategori' => 'Ibadah',
-            'icon' => 'heart',
+            'icon' => 'mosque',
             'gambar' => 'assets/img/mushalla.jpeg',
             'deskripsi' => 'Musala bersih dan nyaman yang digunakan untuk pelaksanaan sholat berjemaah, kajian, dan kegiatan keagamaan siswa.',
-            'fitur' => ['Tempat Wudu Berpisah', 'Perlengkapan Sholat', 'Full AC']
+            'fitur' => ['Tempat Wudu Berpisah', 'Perlengkapan Sholat Lengkap', 'Bersih & Sejuk']
         ]
     ];
 

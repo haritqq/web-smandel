@@ -1,9 +1,9 @@
 {
-    "last_reset_day": "2026-12-01",
+    "last_reset_day": "2026-12-09",
     "last_reset_month": "2026-12",
     "last_reset_year": "2026",
-    "daily": 1,
-    "monthly": 1,
-    "yearly": 8481,
-    "all_time": 32511
+    "daily": 20,
+    "monthly": 319,
+    "yearly": 8799,
+    "all_time": 32829
 }

@@ -343,22 +343,22 @@ $page_title = "Beranda";
                         <div class="sidebar-agenda">
                             <div class="agenda-item">
                                 <div class="agenda-date">
-                                    <span class="agenda-day">24</span>
-                                    <span class="agenda-month">Agt</span>
+                                    <span class="agenda-day">03</span>
+                                    <span class="agenda-month">Des</span>
                                 </div>
                                 <div class="agenda-detail">
-                                    <h4>Simulasi ANBK Tahap I</h4>
-                                    <p><i data-lucide="clock"></i> 08:00 - Selesai</p>
+                                    <h4>Asesmen Sumatif Akhir Semester Ganjil</h4>
+                                    <p><i data-lucide="clock"></i> 07.45 - 12.30 WIB</p>
                                 </div>
                             </div>
                             <div class="agenda-item">
                                 <div class="agenda-date">
-                                    <span class="agenda-day">17</span>
-                                    <span class="agenda-month">Sep</span>
+                                    <span class="agenda-day">19</span>
+                                    <span class="agenda-month">Des</span>
                                 </div>
                                 <div class="agenda-detail">
-                                    <h4>Ujian Tengah Semester</h4>
-                                    <p><i data-lucide="clock"></i> 07:30 - 13:00</p>
+                                    <h4>Pembagian Rapor</h4>
+                                    <p><i data-lucide="clock"></i> 07:30 - Selesai</p>
                                 </div>
                             </div>
                         </div>
@@ -366,13 +366,13 @@ $page_title = "Beranda";
                         <div class="social-links">
                             <h4>Ikuti Media Sosial Kami</h4>
                             <div class="social-grid">
-                                <a href="https://instagram.com" target="_blank" class="social-btn instagram" title="Instagram">
+                                <a href="https://www.instagram.com/sman8bna" target="_blank" class="social-btn instagram" title="Instagram">
                                     <i data-lucide="instagram"></i>
                                 </a>
-                                <a href="https://youtube.com" target="_blank" class="social-btn youtube" title="YouTube">
+                                <a href="https://youtube.com/@smandelbandaaceh" target="_blank" class="social-btn youtube" title="YouTube">
                                     <i data-lucide="youtube"></i>
                                 </a>
-                                <a href="https://facebook.com" target="_blank" class="social-btn facebook" title="Facebook">
+                                <a href="https://www.facebook.com/share/1G8igAsAGM/" target="_blank" class="social-btn facebook" title="Facebook">
                                     <i data-lucide="facebook"></i>
                                 </a>
                             </div>
