@@ -3,19 +3,28 @@
 require_once __DIR__ . '/config/koneksi.php'; // Koneksi Database
 require_once __DIR__ . '/config/auth.php';
 
-// 2. Ambil parameter 'page' dari URL (Default: 'dashboard')
-$page = $_GET['page'] ?? 'dashboard';
+// 2. Deteksi role pengguna & parameter 'page' dari URL
+$isGuruBkUser = (strcasecmp($_SESSION['admin_role'] ?? '', 'Guru BK') === 0);
+$page = $_GET['page'] ?? ($isGuruBkUser ? 'layanan_pengaduan' : 'dashboard');
+
+if ($isGuruBkUser) {
+    $allowedGuruBkPages = ['layanan_pengaduan', 'profil', 'ubah_password'];
+    if (!in_array($page, $allowedGuruBkPages, true)) {
+        $page = 'layanan_pengaduan';
+    }
+}
 
 // 3. Whitelist halaman yang diizinkan beserta jalurnya di folder views/
 // Jika buat menu/fitur baru (misal: cetak absen), cukup tambahkan ke array ini
 $pages = [
-    'dashboard'     => 'views/dashboard.php',
-    'siswa'         => 'views/siswa.php',
-    'posts'         => 'views/posts.php', // Menu Postingan
-    'data_gtk'      => 'views/data_gtk.php',
-    'komentar'      => 'views/komentar.php',
-    'masukan_saran' => 'views/masukan_saran.php',
-    'cetak_absen'   => 'views/cetak_absen.php', // Contoh menu baru kedepannya
+    'dashboard'         => 'views/dashboard.php',
+    'siswa'             => 'views/siswa.php',
+    'posts'             => 'views/posts.php', // Menu Postingan
+    'data_gtk'          => 'views/data_gtk.php',
+    'komentar'          => 'views/komentar.php',
+    'masukan_saran'     => 'views/masukan_saran.php',
+    'layanan_pengaduan' => 'views/layanan_pengaduan.php',
+    'cetak_absen'       => 'views/cetak_absen.php', // Contoh menu baru kedepannya
     'profil'        => 'views/profil.php',        // Tambah Halaman Detail Akun
     'ubah_password' => 'views/ubah_password.php', // Tambah Halaman Ubah Password
     'buat-kts'      => 'views/buat-template-kts.php',

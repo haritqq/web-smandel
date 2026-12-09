@@ -1,9 +1,31 @@
 <?php
-$currentPage = $_GET['page'] ?? 'dashboard';
+$isGuruBkSidebar = (strcasecmp($_SESSION['admin_role'] ?? '', 'Guru BK') === 0);
+$currentPage = $page ?? ($_GET['page'] ?? ($isGuruBkSidebar ? 'layanan_pengaduan' : 'dashboard'));
 
 // Daftar halaman yang termasuk dalam sub-menu Kelola KTS
 $ktsPages = ['kelola-kts', 'buat-kts', 'upload-kts', 'import-siswa', 'kts-tahun-ajaran'];
 $isKtsActive = in_array($currentPage, $ktsPages);
+
+$pendingMasukanCount = 0;
+$pendingPengaduanCount = 0;
+if (isset($koneksi)) {
+    $cekTabelMasukan = @mysqli_query($koneksi, "SHOW TABLES LIKE 'masukan_saran'");
+    if ($cekTabelMasukan && mysqli_num_rows($cekTabelMasukan) > 0) {
+        $resPendingMasukan = @mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM masukan_saran WHERE status IN ('Menunggu', 'Diproses')");
+        if ($resPendingMasukan && $rowPending = mysqli_fetch_assoc($resPendingMasukan)) {
+            $pendingMasukanCount = (int)$rowPending['jml'];
+        }
+    }
+
+    $cekTabelPengaduan = @mysqli_query($koneksi, "SHOW TABLES LIKE 'pengaduan'");
+    if ($cekTabelPengaduan && mysqli_num_rows($cekTabelPengaduan) > 0) {
+        $wherePgd = $isGuruBkSidebar ? "WHERE status IN ('Baru', 'Ditangani BK') AND tujuan IN ('Guru BK', 'Guru BK & Admin')" : "WHERE status = 'Baru'";
+        $resPendingPgd = @mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM pengaduan $wherePgd");
+        if ($resPendingPgd && $rowPendingPgd = mysqli_fetch_assoc($resPendingPgd)) {
+            $pendingPengaduanCount = (int)$rowPendingPgd['jml'];
+        }
+    }
+}
 ?>
 
 <style>
@@ -54,10 +76,37 @@ $isKtsActive = in_array($currentPage, $ktsPages);
 <aside class="sidebar">
     <div class="sidebar-brand">
         <i data-lucide="shield"></i>
-        <span>Portal Admin</span>
+        <span><?= $isGuruBkSidebar ? 'Portal Guru BK' : 'Portal Admin'; ?></span>
     </div>
     
     <ul class="sidebar-menu">
+        <?php if ($isGuruBkSidebar): ?>
+            <li>
+                <a href="index.php?page=layanan_pengaduan" class="<?= $currentPage === 'layanan_pengaduan' ? 'active' : ''; ?>" style="justify-content: space-between;">
+                    <div class="menu-label">
+                        <i data-lucide="shield-alert"></i>
+                        <span>Layanan Pengaduan</span>
+                    </div>
+                    <?php if ($pendingPengaduanCount > 0): ?>
+                        <span style="background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2;">
+                            <?= $pendingPengaduanCount; ?>
+                        </span>
+                    <?php endif; ?>
+                </a>
+            </li>
+            <li>
+                <a href="index.php?page=profil" class="<?= $currentPage === 'profil' ? 'active' : ''; ?>">
+                    <i data-lucide="user"></i>
+                    <span>Detail Akun</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.php?page=ubah_password" class="<?= $currentPage === 'ubah_password' ? 'active' : ''; ?>">
+                    <i data-lucide="key-round"></i>
+                    <span>Ubah Password</span>
+                </a>
+            </li>
+        <?php else: ?>
         <li>
             <a href="index.php?page=dashboard" class="<?= $currentPage === 'dashboard' ? 'active' : ''; ?>">
                 <i data-lucide="layout-dashboard"></i>
@@ -94,18 +143,6 @@ $isKtsActive = in_array($currentPage, $ktsPages);
                 <span>Komentar</span>
             </a>
         </li>
-        <?php
-        $pendingMasukanCount = 0;
-        if (isset($koneksi)) {
-            $cekTabelMasukan = @mysqli_query($koneksi, "SHOW TABLES LIKE 'masukan_saran'");
-            if ($cekTabelMasukan && mysqli_num_rows($cekTabelMasukan) > 0) {
-                $resPendingMasukan = @mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM masukan_saran WHERE status IN ('Menunggu', 'Diproses')");
-                if ($resPendingMasukan && $rowPending = mysqli_fetch_assoc($resPendingMasukan)) {
-                    $pendingMasukanCount = (int)$rowPending['jml'];
-                }
-            }
-        }
-        ?>
         <li>
             <a href="index.php?page=masukan_saran" class="<?= $currentPage === 'masukan_saran' ? 'active' : ''; ?>" style="justify-content: space-between;">
                 <div class="menu-label">
@@ -115,6 +152,19 @@ $isKtsActive = in_array($currentPage, $ktsPages);
                 <?php if ($pendingMasukanCount > 0): ?>
                     <span style="background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2;">
                         <?= $pendingMasukanCount; ?>
+                    </span>
+                <?php endif; ?>
+            </a>
+        </li>
+        <li>
+            <a href="index.php?page=layanan_pengaduan" class="<?= $currentPage === 'layanan_pengaduan' ? 'active' : ''; ?>" style="justify-content: space-between;">
+                <div class="menu-label">
+                    <i data-lucide="shield-alert"></i>
+                    <span>Layanan Pengaduan</span>
+                </div>
+                <?php if ($pendingPengaduanCount > 0): ?>
+                    <span style="background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2;">
+                        <?= $pendingPengaduanCount; ?>
                     </span>
                 <?php endif; ?>
             </a>
@@ -163,6 +213,7 @@ $isKtsActive = in_array($currentPage, $ktsPages);
                 <span>Pengaturan</span>
             </a>
         </li> -->
+        <?php endif; ?>
     </ul>
 </aside>
 
