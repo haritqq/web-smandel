@@ -8,7 +8,7 @@ $isGuruBkUser = (strcasecmp($_SESSION['admin_role'] ?? '', 'Guru BK') === 0);
 $page = $_GET['page'] ?? ($isGuruBkUser ? 'layanan_pengaduan' : 'dashboard');
 
 if ($isGuruBkUser) {
-    $allowedGuruBkPages = ['layanan_pengaduan', 'profil', 'ubah_password'];
+    $allowedGuruBkPages = ['layanan_pengaduan', 'masukan_saran', 'profil', 'ubah_password'];
     if (!in_array($page, $allowedGuruBkPages, true)) {
         $page = 'layanan_pengaduan';
     }

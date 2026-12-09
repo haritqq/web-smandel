@@ -95,6 +95,19 @@ if (isset($koneksi)) {
                 </a>
             </li>
             <li>
+                <a href="index.php?page=masukan_saran" class="<?= $currentPage === 'masukan_saran' ? 'active' : ''; ?>" style="justify-content: space-between;">
+                    <div class="menu-label">
+                        <i data-lucide="inbox"></i>
+                        <span>Masukan &amp; Saran</span>
+                    </div>
+                    <?php if ($pendingMasukanCount > 0): ?>
+                        <span style="background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2;">
+                            <?= $pendingMasukanCount; ?>
+                        </span>
+                    <?php endif; ?>
+                </a>
+            </li>
+            <li>
                 <a href="index.php?page=profil" class="<?= $currentPage === 'profil' ? 'active' : ''; ?>">
                     <i data-lucide="user"></i>
                     <span>Detail Akun</span>

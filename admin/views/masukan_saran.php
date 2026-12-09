@@ -5,6 +5,9 @@ require_once __DIR__ . '/../config/mailer.php';
 
 ensureMasukanSaranTables($koneksi);
 
+$currentRole  = $_SESSION['admin_role'] ?? 'Administrator';
+$isGuruBkRole = (strcasecmp($currentRole, 'Guru BK') === 0);
+
 $success_msg = '';
 $warning_msg = '';
 $error_msg   = '';
@@ -100,8 +103,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 2. HAPUS MASUKAN
-    if (isset($_POST['hapus_masukan'])) {
+    // 2. HAPUS MASUKAN (Khusus Administrator)
+    if (isset($_POST['hapus_masukan']) && !$isGuruBkRole) {
         $idHapus = (int)($_POST['masukan_id'] ?? 0);
         if ($idHapus > 0) {
             $stmtDel = mysqli_prepare($koneksi, "DELETE FROM masukan_saran WHERE id = ?");
@@ -115,8 +118,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. SIMPAN PENGATURAN EMAIL / SMTP
-    if (isset($_POST['simpan_pengaturan_email'])) {
+    // 3. SIMPAN PENGATURAN EMAIL / SMTP (Khusus Administrator)
+    if (isset($_POST['simpan_pengaturan_email']) && !$isGuruBkRole) {
         $metode       = ($_POST['metode'] ?? 'smtp') === 'mail' ? 'mail' : 'smtp';
         $smtpHost     = trim($_POST['smtp_host'] ?? '');
         $smtpPort     = (int)($_POST['smtp_port'] ?? 587);
@@ -155,8 +158,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_close($stmtSet);
     }
 
-    // 4. KIRIM EMAIL UJI COBA
-    if (isset($_POST['kirim_test_email'])) {
+    // 4. KIRIM EMAIL UJI COBA (Khusus Administrator)
+    if (isset($_POST['kirim_test_email']) && !$isGuruBkRole) {
         $testEmail = trim($_POST['test_email_tujuan'] ?? '');
         if (!filter_var($testEmail, FILTER_VALIDATE_EMAIL)) {
             $error_msg = 'Alamat email tujuan uji coba tidak valid.';
@@ -400,16 +403,20 @@ $smtpConfigured = (($emailSettings['metode'] ?? 'smtp') === 'mail') || (!empty($
         <h1>Masukan &amp; Saran Pengunjung</h1>
         <p>Pantau aspirasi pengunjung, berikan tanggapan pada tiket, dan kirim balasan langsung ke email pengirim.</p>
     </div>
-    <button type="button" onclick="openEmailSettingsModal()" style="display: inline-flex; align-items: center; gap: 8px; background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 500; cursor: pointer;">
-        <i data-lucide="mail-plus" style="width: 18px; height: 18px;"></i>
-        <span>Pengaturan Email (SMTP)</span>
-    </button>
+    <?php if (!$isGuruBkRole): ?>
+        <button type="button" onclick="openEmailSettingsModal()" style="display: inline-flex; align-items: center; gap: 8px; background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 500; cursor: pointer;">
+            <i data-lucide="mail-plus" style="width: 18px; height: 18px;"></i>
+            <span>Pengaturan Email (SMTP)</span>
+        </button>
+    <?php endif; ?>
 </div>
 
 <?php if (!$smtpConfigured): ?>
     <div style="background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <span><strong>Info Email:</strong> Konfigurasi SMTP belum diisi. Anda tetap dapat menyimpan balasan ke tiket pengunjung atau membuka email client (<code>mailto:</code>), atau klik tombol <strong>Pengaturan Email (SMTP)</strong> untuk mengaktifkan kirim email otomatis.</span>
-        <button type="button" onclick="openEmailSettingsModal()" style="background: #d97706; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Atur SMTP Sekarang</button>
+        <span><strong>Info Email:</strong> Konfigurasi SMTP belum diisi. Anda tetap dapat menyimpan balasan ke tiket pengunjung atau membuka email client (<code>mailto:</code>)<?= !$isGuruBkRole ? ', atau klik tombol <strong>Pengaturan Email (SMTP)</strong> untuk mengaktifkan kirim email otomatis' : ''; ?>.</span>
+        <?php if (!$isGuruBkRole): ?>
+            <button type="button" onclick="openEmailSettingsModal()" style="background: #d97706; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Atur SMTP Sekarang</button>
+        <?php endif; ?>
     </div>
 <?php endif; ?>
 
@@ -560,12 +567,14 @@ $smtpConfigured = (($emailSettings['metode'] ?? 'smtp') === 'mail') || (!empty($
                                         <i data-lucide="reply" style="width: 14px; height: 14px;"></i>
                                         <span><?= !empty($row['balasan_admin']) ? 'Lihat / Edit Balasan' : 'Balas'; ?></span>
                                     </button>
-                                    <form action="index.php?page=masukan_saran&p=<?= $p_page; ?>" method="POST" onsubmit="return confirm('Yakin ingin menghapus masukan ini?');" style="display: inline;">
-                                        <input type="hidden" name="masukan_id" value="<?= (int)$row['id']; ?>">
-                                        <button type="submit" name="hapus_masukan" style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; cursor: pointer;" title="Hapus">
-                                            <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
-                                        </button>
-                                    </form>
+                                    <?php if (!$isGuruBkRole): ?>
+                                        <form action="index.php?page=masukan_saran&p=<?= $p_page; ?>" method="POST" onsubmit="return confirm('Yakin ingin menghapus masukan ini?');" style="display: inline;">
+                                            <input type="hidden" name="masukan_id" value="<?= (int)$row['id']; ?>">
+                                            <button type="submit" name="hapus_masukan" style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; cursor: pointer;" title="Hapus">
+                                                <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>
