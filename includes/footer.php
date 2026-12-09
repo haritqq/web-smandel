@@ -28,7 +28,7 @@
                 <div class="footer-col">
                     <h4>Kontak</h4>
                     <ul>
-                        <li><a href="http://" target="_blank" rel="noopener noreferrer">Masukan & Saran</a></li>
+                        <li><a href="masukan-saran.php">Masukan & Saran</a></li>
                         <li><a href="http://" target="_blank" rel="noopener noreferrer">Layanan Pengaduan</a></li>
                         <li><a href="tel:+6287883891042">Telepon :<br> (+62) 878-8389-1042</a></li>
                         <li><a href="mailto:sman8bandaaceh01@gmail.com">Email :<br> sman8bandaaceh01@gmail.com</a></li>

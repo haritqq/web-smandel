@@ -94,6 +94,31 @@ $isKtsActive = in_array($currentPage, $ktsPages);
                 <span>Komentar</span>
             </a>
         </li>
+        <?php
+        $pendingMasukanCount = 0;
+        if (isset($koneksi)) {
+            $cekTabelMasukan = @mysqli_query($koneksi, "SHOW TABLES LIKE 'masukan_saran'");
+            if ($cekTabelMasukan && mysqli_num_rows($cekTabelMasukan) > 0) {
+                $resPendingMasukan = @mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM masukan_saran WHERE status IN ('Menunggu', 'Diproses')");
+                if ($resPendingMasukan && $rowPending = mysqli_fetch_assoc($resPendingMasukan)) {
+                    $pendingMasukanCount = (int)$rowPending['jml'];
+                }
+            }
+        }
+        ?>
+        <li>
+            <a href="index.php?page=masukan_saran" class="<?= $currentPage === 'masukan_saran' ? 'active' : ''; ?>" style="justify-content: space-between;">
+                <div class="menu-label">
+                    <i data-lucide="inbox"></i>
+                    <span>Masukan &amp; Saran</span>
+                </div>
+                <?php if ($pendingMasukanCount > 0): ?>
+                    <span style="background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2;">
+                        <?= $pendingMasukanCount; ?>
+                    </span>
+                <?php endif; ?>
+            </a>
+        </li>
 
         <!-- MENU KELOLA KTS DENGAN SUB-MENU -->
         <li class="has-submenu <?= $isKtsActive ? 'open' : ''; ?>">
