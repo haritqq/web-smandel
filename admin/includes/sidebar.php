@@ -146,7 +146,7 @@ if (isset($koneksi)) {
             </li>
             <li>
                 <a href="index.php?page=ekstrakurikuler" class="<?= $currentPage === 'ekstrakurikuler' ? 'active' : ''; ?>">
-                    <i data-lucide="newspaper"></i>
+                    <i data-lucide="sport-shoe"></i>
                     <span>Ekstrakurikuler</span>
                 </a>
             </li>
