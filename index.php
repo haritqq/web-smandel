@@ -375,6 +375,9 @@ $page_title = "Beranda";
                                 <a href="https://www.facebook.com/share/1G8igAsAGM/" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
                                     <i class="bi bi-facebook"></i>
                                 </a>
+                                <a href="https://www.tiktok.com/@sma8bandaaceh" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="Tiktok">
+                                    <i class="bi bi-tiktok"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
