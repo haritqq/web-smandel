@@ -566,7 +566,7 @@
                                                 <p><strong>NISN :</strong> <?= htmlspecialchars($siswa['nisn']); ?></p>
                                                 <!-- <p><strong>Kelas :</strong> <?= htmlspecialchars($siswa['kelas'] ?? 'Siswa Aktif'); ?></p> -->
                                                 <p><strong>TTL :</strong> <?= htmlspecialchars($siswa['tempat_lahir'] . ', ' . date('d-m-Y', strtotime($siswa['tanggal_lahir']))); ?></p>
-                                                <p><strong>Alamat :</strong> <?= htmlspecialchars($siswa['tempat_lahir'] . ', ' . date('d-m-Y', strtotime($siswa['tanggal_lahir']))); ?></p>
+                                                <p><strong>Alamat :</strong> <?= htmlspecialchars($siswa['alamat']); ?></p>
                                             </div>
                                         </div>
 
