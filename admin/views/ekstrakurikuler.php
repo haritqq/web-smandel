@@ -17,13 +17,15 @@ $tipe_pesan = 'success';
 // Daftar ikon Lucide populer yang dikelompokkan berdasarkan bidang ekstrakurikuler
 $daftar_ikon = [
     'Olahraga & Bela Diri' => [
-        'dribbble' => 'Basket',
+        'basketball' => 'Basket',
         'trophy' => 'Piala / Futsal',
-        'shield' => 'Sepak Bola',
+        'football' => 'Sepak Bola',
         'swords' => 'Silat / Bela Diri',
-        'activity' => 'Voli / Atletik',
+        'volleyball' => 'Voli / Atletik',
         'medal' => 'Medali / Kejuaraan',
         'bike' => 'Sepeda',
+        'person-swimming' => 'Berenang',
+        'shuttlecock' => 'Badminton',
         'dumbbell' => 'Kebugaran'
     ],
     'Akademik, Bahasa & Sains' => [
@@ -118,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_ekskul'])) {
     $id = (int) ($_POST['id'] ?? 0);
     $nama = trim($_POST['nama'] ?? '');
     $pembina = trim($_POST['pembina'] ?? '');
-    $kategori = trim($_POST['kategori'] ?? 'Olahraga');
+    $kategori = trim($_POST['kategori'] ?? '');
     $ikon = preg_replace('/[^a-z0-9\-]/', '', strtolower(trim($_POST['ikon'] ?? 'award')));
     $deskripsi = trim($_POST['deskripsi'] ?? '');
     $jumlah_siswa = max(0, (int) ($_POST['jumlah_siswa'] ?? 0));
@@ -170,7 +172,7 @@ $form_data = [
     'id' => 0,
     'nama' => '',
     'pembina' => '',
-    'kategori' => 'Olahraga',
+    'kategori' => '',
     'ikon' => 'award',
     'deskripsi' => '',
     'jumlah_siswa' => 0,
