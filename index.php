@@ -81,7 +81,7 @@ $page_title = "Beranda";
                 <div class="stat-card">
                     <div class="stat-icon"><i data-lucide="users"></i></div>
                     <div class="stat-info">
-                        <span class="stat-number" data-target="833">0</span>
+                        <span class="stat-number" data-target="840">0</span>
                         <span class="stat-label">Siswa Aktif</span>
                     </div>
                 </div>
