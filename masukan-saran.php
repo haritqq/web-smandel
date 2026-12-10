@@ -743,7 +743,7 @@ include 'includes/header.php';
 
                 <div class="contact-quick-box">
                     <strong style="font-size: 0.96rem;">Kontak Resmi Sekolah</strong>
-                    <p><i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--accent);"></i> Jl. Keutapang, Banda Aceh</p>
+                    <p><i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--accent);"></i> Jl. Tgk. Chik Dipineung Raya, Kota Banda Aceh</p>
                     <p><i data-lucide="phone" style="width: 16px; height: 16px; color: var(--accent);"></i> (+62) 878-8389-1042</p>
                     <p><i data-lucide="mail" style="width: 16px; height: 16px; color: var(--accent);"></i> sman8bandaaceh01@gmail.com</p>
                 </div>
