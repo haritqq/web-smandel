@@ -123,7 +123,7 @@
                             <i data-lucide="file-text" class="icon-file"></i>
                             <span>Buku Saku Tata Tertib Siswa (PDF)</span>
                         </div>
-                        <a href="#" class="btn-download">Unduh</a>
+                        <a href="assets/doc/Tata_Tertib_Kedisiplinan_SMAN_8_Banda_Aceh.pdf" target="_blank" class="btn-download">Unduh</a>
                     </div>
                     <div class="download-item">
                         <div class="download-info">

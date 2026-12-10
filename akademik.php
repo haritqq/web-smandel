@@ -253,7 +253,7 @@
 
     .kurikulum-pill-card {
         background: #fffaf5;
-        border: 1px solid #fed7aa;
+        border: 1px solid #ffffff;
         border-radius: 18px;
         padding: 20px;
     }
@@ -526,42 +526,45 @@
     <div class="modal-akademik-box">
         <div class="modal-akademik-header">
             <button type="button" class="btn-close-modal js-close-modal" aria-label="Tutup pop-up">
-                <i data-lucide="x" style="width: 24px; height: 24px;"></i>
+                <i data-lucide="x" style="width: 22px; height: 22px;"></i>
             </button>
             <div class="modal-badge">
-                <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                <i data-lucide="sparkles" style="width: 17px; height: 17px;"></i>
                 Kurikulum Aktif Tahun Ajaran 2026/2027
             </div>
             <h3 id="modalKurikulumTitle">Kurikulum Merdeka</h3>
-            <p>Kurikulum yang diterapkan saat ini di sekolah dengan pendekatan pembelajaran yang berpusat pada peserta didik, fleksibel, dan berfokus pada penguasaan kompetensi esensial serta penguatan karakter.</p>
+            <p>Kurikulum yang digunakan saat ini dengan pendekatan pembelajaran yang berpusat pada peserta didik, fleksibel, serta menekankan penguasaan kompetensi esensial dan pembentukan karakter.</p>
         </div>
 
         <div class="modal-akademik-body">
             <div class="kurikulum-highlight-grid">
                 <div class="kurikulum-pill-card">
                     <div class="pill-title">
-                        <i data-lucide="target" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0;"></i>
+                        <i data-lucide="target" style="width: 22px; height: 22px; color: #b45309; flex-shrink: 0;"></i>
                         Capaian Pembelajaran (CP)
                     </div>
-                    <p>Berfokus pada kompetensi dan materi esensial agar peserta didik memiliki waktu yang cukup untuk mendalami konsep secara bermakna.</p>
+                    <p>Berfokus pada materi esensial agar peserta didik memiliki ruang yang cukup untuk memahami konsep secara mendalam.</p>
                 </div>
-                <div class="kurikulum-pill-card">
+                <div class="kurikulum-pill-card kurikulum-pill-card--kontras">
                     <div class="pill-title">
-                        <i data-lucide="layers" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0;"></i>
+                        <i data-lucide="layers" style="width: 22px; height: 22px; color: #1d4ed8; flex-shrink: 0;"></i>
                         Pembelajaran Berdiferensiasi
                     </div>
-                    <p>Menyesuaikan proses pembelajaran dengan kebutuhan belajar, minat, kesiapan, dan gaya belajar masing-masing siswa.</p>
+                    <p>Menyesuaikan proses belajar dengan kesiapan, minat, dan gaya belajar tiap peserta didik.</p>
                 </div>
                 <div class="kurikulum-pill-card">
                     <div class="pill-title">
-                        <i data-lucide="award" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0;"></i>
+                        <i data-lucide="award" style="width: 22px; height: 22px; color: #b45309; flex-shrink: 0;"></i>
                         Asesmen Formatif & Sumatif
                     </div>
-                    <p>Memantau perkembangan belajar secara berkelanjutan untuk memberikan umpan balik yang membangun dan terukur.</p>
+                    <p>Memantau perkembangan belajar secara berkala untuk memberikan umpan balik yang terarah.</p>
                 </div>
             </div>
 
-            <h4 class="kurikulum-section-title">Projek Penguatan Profil Pelajar Pancasila (P5)</h4>
+            <h4 class="kurikulum-section-title">
+                <i data-lucide="compass" style="width: 20px; height: 20px; color: #1d4ed8;"></i>
+                Projek Penguatan Profil Pelajar Pancasila (P5)
+            </h4>
             <div class="p5-tags">
                 <span class="p5-tag">Beriman & Bertakwa</span>
                 <span class="p5-tag">Berkebinekaan Global</span>
@@ -571,19 +574,22 @@
                 <span class="p5-tag">Kreatif</span>
             </div>
 
-            <h4 class="kurikulum-section-title">Keunggulan Penerapan Kurikulum Merdeka</h4>
+            <h4 class="kurikulum-section-title">
+                <i data-lucide="list-checks" style="width: 20px; height: 20px; color: #0f766e;"></i>
+                Keunggulan Penerapan Kurikulum Merdeka
+            </h4>
             <ul class="kurikulum-keunggulan-list">
                 <li>
-                    <i data-lucide="check-circle-2" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0; margin-top: 2px;"></i>
-                    <span><strong>Lebih Relevan & Interaktif:</strong> Menghubungkan materi pembelajaran dengan konteks kehidupan nyata, proyek kolaboratif, dan pemanfaatan teknologi digital.</span>
+                    <i data-lucide="check-circle-2" style="width: 22px; height: 22px; color: #0f766e; flex-shrink: 0; margin-top: 2px;"></i>
+                    <span><strong>Lebih Relevan & Interaktif:</strong> Mengaitkan materi pembelajaran dengan konteks nyata, proyek kolaboratif, dan pemanfaatan teknologi digital.</span>
                 </li>
                 <li>
-                    <i data-lucide="check-circle-2" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0; margin-top: 2px;"></i>
-                    <span><strong>Ruang Eksplorasi Bakat & Minat:</strong> Memberikan keleluasaan bagi peserta didik untuk mengembangkan potensi serta memilih arah mata pelajaran sesuai minat dan rencana karier.</span>
+                    <i data-lucide="check-circle-2" style="width: 22px; height: 22px; color: #0f766e; flex-shrink: 0; margin-top: 2px;"></i>
+                    <span><strong>Ruang Eksplorasi Bakat & Minat:</strong> Memberikan keleluasaan bagi siswa mengembangkan potensi dan arah studi lanjut sesuai minat.</span>
                 </li>
                 <li>
-                    <i data-lucide="check-circle-2" style="width: 24px; height: 24px; color: #ea580c; flex-shrink: 0; margin-top: 2px;"></i>
-                    <span><strong>Penguatan Karakter Nyata:</strong> Menumbuhkan nilai kepemimpinan, kepedulian sosial, kemandirian, dan kerja sama melalui kegiatan proyek tematik di lingkungan sekolah.</span>
+                    <i data-lucide="check-circle-2" style="width: 22px; height: 22px; color: #0f766e; flex-shrink: 0; margin-top: 2px;"></i>
+                    <span><strong>Penguatan Karakter Nyata:</strong> Menumbuhkan kemandirian, kepedulian sosial, dan kerja sama tim melalui kegiatan proyek tematik.</span>
                 </li>
             </ul>
         </div>
