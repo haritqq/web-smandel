@@ -9,12 +9,13 @@
     <link rel="shortcut icon" href="assets/img/Logo_Smandel.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/Logo_Smandel.png">
     
-    <!-- Google Fonts & Lucide Icons -->
+    <!-- Google Fonts, Bootstrap Icons & Lucide Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- <script src="https://unpkg.com/lucide@latest"></script> -->
-     <script src="assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- <script src="assets/js/lucide.min.js"></script> -->
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">

@@ -1386,9 +1386,20 @@ a {
     box-shadow: var(--shadow-sm);
 }
 
-.social-btn i {
-    width: 18px;
-    height: 18px;
+/* Khusus Bootstrap Icons di dalam tombol media sosial */
+.social-btn i.bi {
+    width: auto;
+    height: auto;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-btn i.bi::before {
+    line-height: 1;
+    vertical-align: middle;
 }
 
 .social-btn.instagram {

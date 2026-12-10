@@ -26,7 +26,7 @@
         ],
         [
             'tahun' => '2023 - Sekarang',
-            'judul' => 'Sekolah Penggerak & Berprestasi',
+            'judul' => 'Sekolah Favorit & Berprestasi',
             'deskripsi' => 'Kini SMAN 8 Banda Aceh berkembang pesat sebagai salah satu sekolah unggulan yang terus menorehkan prestasi baik di tingkat daerah, nasional, maupun berwawasan global.'
         ]
     ];

@@ -366,14 +366,14 @@ $page_title = "Beranda";
                         <div class="social-links">
                             <h4>Ikuti Media Sosial Kami</h4>
                             <div class="social-grid">
-                                <a href="https://www.instagram.com/sman8bna" target="_blank" class="social-btn instagram" title="Instagram">
-                                    <i data-lucide="instagram"></i>
+                                <a href="https://www.instagram.com/sman8bna" target="_blank" rel="noopener noreferrer" class="social-btn instagram" title="Instagram">
+                                    <i class="bi bi-instagram"></i>
                                 </a>
-                                <a href="https://youtube.com/@smandelbandaaceh" target="_blank" class="social-btn youtube" title="YouTube">
-                                    <i data-lucide="youtube"></i>
+                                <a href="https://youtube.com/@smandelbandaaceh" target="_blank" rel="noopener noreferrer" class="social-btn youtube" title="YouTube">
+                                    <i class="bi bi-youtube"></i>
                                 </a>
-                                <a href="https://www.facebook.com/share/1G8igAsAGM/" target="_blank" class="social-btn facebook" title="Facebook">
-                                    <i data-lucide="facebook"></i>
+                                <a href="https://www.facebook.com/share/1G8igAsAGM/" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
+                                    <i class="bi bi-facebook"></i>
                                 </a>
                             </div>
                         </div>

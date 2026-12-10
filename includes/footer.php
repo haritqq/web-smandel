@@ -5,7 +5,7 @@
                 <div class="footer-brand">
                     <h3>SMA Negeri 8 Banda Aceh</h3>
                     <p>Mewujudkan Generasi Unggul, Berkarakter, Berprestasi, dan Berwawasan Global.</p>
-                    <p><i data-lucide="map-pin"></i> Jl. Keutapang, Banda Aceh, Provinsi Aceh</p>
+                    <p><i data-lucide="map-pin"></i> Jl. Tgk. Chik Dipineung Raya, Kota Baru, Kec. Kuta Alam, Kota Banda Aceh, Aceh</p>
                 </div>
                 <div class="footer-col">
                     <h4>Navigasi</h4>
